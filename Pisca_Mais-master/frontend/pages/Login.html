@@ -1,0 +1,36 @@
+{% extends "BasePublic.html" %} {% block title %}Pisca+ | Login{% endblock %} {%
+block content %}
+<div class="container">
+  <div class="logo">
+    <img
+      src="{{ url_for('static', filename='assets/Logo_Pisca+.png') }}"
+      alt="Logo Pisca+"
+      class="mx-auto"
+    />
+  </div>
+  <div class="login-box">
+    <h2>Pisca+</h2>
+    <form id="form-login">
+      <div class="input-box">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="E-mail" required />
+      </div>
+      <div class="input-box password-box">
+        <label for="senha">Senha</label>
+        <div class="input-wrapper">
+          <input type="password" id="senha" placeholder="Senha" required />
+          <span class="toggle-password">👁️</span>
+        </div>
+      </div>
+      <button type="submit" class="btn">Entrar</button>
+      <a href="{{ url_for('pages.cadastro_page') }}" class="link"
+        >Criar uma conta</a
+      >
+    </form>
+  </div>
+</div>
+<script
+  type="module"
+  src="{{ url_for('static', filename='scripts/login.js') }}"
+></script>
+{% endblock %}

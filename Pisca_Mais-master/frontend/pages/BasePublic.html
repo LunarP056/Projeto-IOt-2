@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Pisca+{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles/Base.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles/Login.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles/Cadastro.css') }}"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="font-sans bg-gradient">
+    <div id="toast-container"></div>
+    <main id="app">{% block content %}{% endblock %}</main>
+    <script
+      type="module"
+      src="{{ url_for('static', filename='scripts/base.js') }}"
+    ></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

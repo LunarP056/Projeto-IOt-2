@@ -1,0 +1,98 @@
+{% extends "Base.html" %} {% block title %}Pisca+ | Monitoramento{% endblock %}
+{% block content %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='styles/monitoramento.css') }}"
+/>
+<div class="flex flex-col items-center justify-center gap-8 w-full max-w-4xl">
+  <div
+    id="camera-card"
+    class="relative flex flex-col items-center justify-center gap-4 mt-8 hidden"
+  >
+    <video
+      id="webcam"
+      autoplay
+      playsinline
+      class="rounded-2xl shadow-xl w-96 h-auto"
+    ></video>
+    <div
+      id="blink-overlay"
+      class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 bg-white bg-opacity-90 px-4 py-2 rounded-full shadow-lg"
+    >
+      <p class="text-xl font-bold text-sky-900">
+        Piscadas: <span id="blink-count">0</span>
+      </p>
+    </div>
+  </div>
+  <div class="flex gap-2 mt-4">
+    <button
+      id="start-btn"
+      class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full flex items-center gap-2"
+    >
+      <i data-lucide="play" class="w-5 h-5"></i> Iniciar
+    </button>
+    <button
+      id="stop-btn"
+      class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full flex items-center gap-2 hidden"
+    >
+      <i data-lucide="power" class="w-5 h-5"></i> Encerrar
+    </button>
+  </div>
+  <div class="flex flex-wrap justify-center gap-6 w-full">
+    <div
+      class="bg-white shadow-xl rounded-2xl p-6 w-full sm:w-64"
+      id="bpm-card"
+    >
+      <div class="mb-4">
+        <span class="text-sm text-gray-600">Frequência de Piscadas (PPM)</span>
+        <span class="text-sm text-gray-500 block mb-1" id="bpm-limits"></span>
+      </div>
+      <div class="flex items-end justify-between">
+        <p class="text-5xl font-extrabold text-sky-900" id="bpm-value">0</p>
+        <span class="text-lg font-medium text-gray-500">PPM</span>
+      </div>
+      <p id="bpm-msg" class="text-sm mt-1"></p>
+    </div>
+    <div
+      class="bg-white shadow-xl rounded-2xl p-6 w-full sm:w-64"
+      id="distance-card"
+    >
+      <div class="mb-4">
+        <span class="text-sm text-gray-600">Distância da Tela</span>
+        <span
+          class="text-sm text-gray-500 block mb-1"
+          id="distance-limits"
+        ></span>
+      </div>
+      <div class="flex items-end justify-between">
+        <p class="text-5xl font-extrabold text-sky-900" id="distance-value">
+          0
+        </p>
+        <span class="text-lg font-medium text-gray-500">cm</span>
+      </div>
+      <p id="distance-msg" class="text-sm mt-1"></p>
+    </div>
+    <div
+      class="bg-white shadow-xl rounded-2xl p-6 w-full sm:w-64"
+      id="lux-card"
+    >
+      <div class="mb-4">
+        <span class="text-sm text-gray-600">Iluminação do Ambiente (Lux)</span>
+        <span class="text-sm text-gray-500 block mb-1" id="lux-limits"></span>
+      </div>
+      <div class="flex items-end justify-between">
+        <p class="text-5xl font-extrabold text-sky-900" id="lux-value">0</p>
+        <span class="text-lg font-medium text-gray-500">lux</span>
+      </div>
+      <p id="lux-msg" class="text-sm mt-1"></p>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+<script
+  type="module"
+  src="{{ url_for('static', filename='scripts/monitoramento.js') }}"
+></script>
+{% endblock %}

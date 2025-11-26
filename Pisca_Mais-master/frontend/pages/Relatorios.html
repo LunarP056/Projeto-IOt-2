@@ -1,0 +1,62 @@
+{% extends "Base.html" %} {% block title %}Pisca+ | Relatório{% endblock %} {%
+block content %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='styles/Relatorio.css') }}"
+/>
+<div
+  class="flex flex-col items-center justify-center w-full max-w-5xl p-8 bg-white bg-opacity-90 shadow-2xl rounded-3xl"
+>
+  <div class="flex justify-between items-center mb-6 w-full">
+    <div>
+      <h1 class="text-2xl font-bold text-sky-900">Resumo da última sessão</h1>
+      <p id="session-id" class="text-gray-600 text-sm">--</p>
+      <p id="session-date" class="text-gray-600 text-sm">--</p>
+    </div>
+  </div>
+  <h2 class="text-lg font-semibold text-sky-800 mb-3">Métricas da última sessão</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 w-full">
+    <!-- PPM -->
+    <div class="bg-white shadow-xl rounded-2xl p-4 w-full sm:w-64 card-default">
+      <p class="text-gray-700 text-sm">Média PPM:</p>
+      <p class="text-3xl font-semibold text-sky-800">
+        <span id="media-bpm">--</span>
+      </p>
+    </div>
+    <!-- Distância -->
+    <div class="bg-white shadow-xl rounded-2xl p-4 w-full sm:w-64 card-default">
+      <p class="text-gray-700 text-sm">Média Distância:</p>
+      <p class="text-3xl font-semibold text-sky-800">
+        <span id="media-distancia">--</span>
+      </p>
+    </div>
+    <!-- Iluminação -->
+    <div class="bg-white shadow-xl rounded-2xl p-4 w-full sm:w-64 card-default">
+      <p class="text-gray-700 text-sm">Média Iluminação:</p>
+      <p class="text-3xl font-semibold text-sky-800">
+        <span id="media-lux">--</span>
+      </p>
+    </div>
+  </div>
+  <!-- Gráfico e botão CSV -->
+  <div class="w-full bg-sky-50 border border-sky-100 rounded-2xl p-4">
+    <h3 class="text-sky-800 font-semibold mb-3 text-sm uppercase tracking-wide">
+      Evolução das Sessões
+    </h3>
+    <canvas id="eficaciaChart" class="w-full h-64"></canvas>
+    <div class="mt-4 flex justify-end">
+      <button
+        id="exportBtn"
+        class="bg-sky-600 hover:bg-sky-700 text-white rounded-lg py-2 px-4 text-sm font-medium transition"
+      >
+        Exportar Relatório .CSV
+      </button>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script
+  type="module"
+  src="{{ url_for('static', filename='scripts/relatorios.js') }}"
+></script>
+{% endblock %}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Pisca+{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles/Base.css') }}"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="font-sans bg-gradient">
+    <div
+      id="toast-container"
+      style="
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        z-index: 9999;
+      "
+    ></div>
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo-text">Pisca+</h1>
+      </div>
+      <div class="header-right">
+        <div class="welcome-text">{{ nome_usuario }}</div>
+        <button id="btn-logout" class="btn-logout">
+          <i data-lucide="log-out" class="w-5 h-5"></i>Sair
+        </button>
+      </div>
+    </header>
+    <main id="app" class="main-content">{% block content %}{% endblock %}</main>
+    <footer class="footer">
+      <a
+        href="{{ url_for('pages.monitoramento_page') }}"
+        class="footer-link {% if request.path == url_for('pages.monitoramento_page') %}active{% endif %}"
+      >
+        <i data-lucide="monitor" class="w-4 h-4"></i> Monitoramento
+      </a>
+      <a
+        href="{{ url_for('pages.relatorios_page') }}"
+        class="footer-link {% if request.path == url_for('pages.relatorios_page') %}active{% endif %}"
+      >
+        <i data-lucide="bar-chart-2" class="w-4 h-4"></i> Relatórios
+      </a>
+      <a
+        href="{{ url_for('pages.configuracoes_page') }}"
+        class="footer-link {% if request.path == url_for('pages.configuracoes_page') %}active{% endif %}"
+      >
+        <i data-lucide="settings" class="w-4 h-4"></i> Configurações
+      </a>
+    </footer>
+    <script
+      type="module"
+      src="{{ url_for('static', filename='scripts/base.js') }}"
+    ></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

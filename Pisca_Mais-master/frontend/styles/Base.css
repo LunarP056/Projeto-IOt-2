@@ -1,0 +1,220 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Poppins", sans-serif;
+}
+.bg-gradient {
+  color: #fff;
+  background: linear-gradient(120deg, #0066a2, #49b54a);
+}
+.font-sans {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+.header {
+  display: flex;
+  padding: 1.5rem;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.1);
+}
+.header-left {
+  display: flex;
+  align-items: center;
+}
+.header-middle {
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+}
+.header-right {
+  gap: 1rem;
+  display: flex;
+  align-items: center;
+}
+.welcome-text {
+  color: #fff;
+  font-weight: 500;
+  max-width: 150px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.last-alert {
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+}
+.btn-logout {
+  gap: 0.5rem;
+  display: flex;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+  font-size: 0.875rem;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+}
+.btn-logout:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.main-content {
+  gap: 2rem;
+  flex-grow: 1;
+  display: flex;
+  padding: 1.5rem;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+.footer {
+  gap: 2.5rem;
+  display: flex;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+}
+.footer-link {
+  gap: 0.5rem;
+  color: #fff;
+  display: flex;
+  transition: 0.2s;
+  align-items: center;
+  text-decoration: none;
+}
+.footer-link.active {
+  font-weight: 700;
+  border-bottom: 2px solid #fff;
+}
+.footer-link:hover {
+  text-decoration: underline;
+}
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+}
+.btn {
+  width: 100%;
+  color: #fff;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  padding: 0.625rem;
+  border-radius: 0.375rem;
+  background-color: #49b54a;
+}
+.btn:hover {
+  background-color: #3ca03d;
+}
+.input-box {
+  margin-bottom: 0.9375rem;
+}
+.input-box input {
+  width: 100%;
+  padding: 0.625rem;
+  font-size: 0.875rem;
+  border: 1px solid #ccc;
+  border-radius: 0.375rem;
+}
+.input-box label {
+  color: #333;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+.container {
+  margin: 0 auto;
+  text-align: center;
+}
+.logo img {
+  width: 40vh;
+  margin-bottom: 0.9375rem;
+}
+.login-box,
+.form-box {
+  width: 320px;
+  margin: 0 auto;
+  text-align: left;
+  background: #fff;
+  border-radius: 0.625rem;
+  padding: 1.875rem 2.5rem;
+  box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.2);
+}
+.login-box h2,
+.form-box h2 {
+  color: #333;
+  font-size: 1.75rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.link,
+.login-link {
+  display: block;
+  color: #0066a2;
+  text-align: center;
+  font-size: 0.875rem;
+  margin-top: 0.625rem;
+  text-decoration: none;
+}
+.link:hover,
+.login-link a:hover {
+  text-decoration: underline;
+}
+.toast {
+  color: #fff;
+  max-width: 300px;
+  padding: 1rem 1.5rem;
+  pointer-events: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.2);
+}
+.toast.success {
+  background-color: #49b54a;
+}
+.toast.error {
+  background-color: #d9534f;
+}
+.toast.warning {
+  color: #333;
+  background-color: #ffcc00;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+}
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+.input-wrapper input {
+  width: 100%;
+  padding-right: 2.75rem;
+  box-sizing: border-box;
+}
+.input-wrapper .toggle-password {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  user-select: none;
+}

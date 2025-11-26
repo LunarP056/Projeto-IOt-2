@@ -1,0 +1,118 @@
+{% extends "Base.html" %} {% block title %}Pisca+ | Configurações{% endblock %}
+{% block content %}
+<div
+  class="flex flex-col items-center justify-center w-full max-w-6xl p-8 bg-[#55a8c9] text-white shadow-2xl rounded-3xl"
+>
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold flex items-center gap-2">
+      <i data-lucide="settings" class="w-6 h-6"></i>
+      Configurações e Limites
+    </h1>
+  </div>
+  <h2 class="text-xl font-semibold mb-4 opacity-90 flex items-center gap-2">
+    <i data-lucide="eye" class="w-5 h-5"></i>
+    Monitor de Piscadas (PPM)
+  </h2>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div
+      class="bg-white bg-opacity-90 rounded-2xl p-4 text-sky-900 shadow-lg flex flex-col items-start gap-2"
+    >
+      <p class="text-sm font-medium flex items-center gap-1">
+        <i data-lucide="arrow-down" class="w-4 h-4"></i> PPM Mínimo
+      </p>
+      <input
+        type="number"
+        id="bpm-min"
+        value="20"
+        class="text-4xl font-extrabold w-full border-b border-gray-300 focus:outline-none bg-transparent"
+      />
+    </div>
+    <div
+      class="bg-white bg-opacity-90 rounded-2xl p-4 text-sky-900 shadow-lg flex flex-col items-start gap-2"
+    >
+      <p class="text-sm font-medium flex items-center gap-1">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i> PPM Máximo
+      </p>
+      <input
+        type="number"
+        id="bpm-max"
+        value="40"
+        class="text-4xl font-extrabold w-full border-b border-gray-300 focus:outline-none bg-transparent"
+      />
+    </div>
+    <div
+      class="bg-white bg-opacity-90 rounded-2xl p-4 text-sky-900 shadow-lg flex flex-col items-start gap-2"
+    >
+      <p class="text-sm font-medium flex items-center gap-1">
+        <i data-lucide="corner-down-left" class="w-4 h-4"></i> Distância Mínima
+        (cm)
+      </p>
+      <input
+        type="number"
+        id="dist-min"
+        value="300"
+        class="text-4xl font-extrabold w-full border-b border-gray-300 focus:outline-none bg-transparent"
+      />
+    </div>
+    <div
+      class="bg-white bg-opacity-90 rounded-2xl p-4 text-sky-900 shadow-lg flex flex-col items-start gap-2"
+    >
+      <p class="text-sm font-medium flex items-center gap-1">
+        <i data-lucide="corner-up-right" class="w-4 h-4"></i> Distância Máxima
+        (cm)
+      </p>
+      <input
+        type="number"
+        id="dist-max"
+        value="500"
+        class="text-4xl font-extrabold w-full border-b border-gray-300 focus:outline-none bg-transparent"
+      />
+    </div>
+  </div>
+  <h2 class="text-xl font-semibold mb-4 opacity-90 flex items-center gap-2">
+    <i data-lucide="sun" class="w-5 h-5"></i>
+    Iluminação do Ambiente (Lux)
+  </h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div
+      class="bg-white bg-opacity-90 rounded-2xl p-4 text-sky-900 shadow-lg flex flex-col items-start gap-2"
+    >
+      <p class="text-sm font-medium flex items-center gap-1">
+        <i data-lucide="arrow-down" class="w-4 h-4"></i> Iluminação Mínima
+      </p>
+      <input
+        type="number"
+        id="lux-min"
+        value="100"
+        class="text-4xl font-extrabold w-full border-b border-gray-300 focus:outline-none bg-transparent"
+      />
+    </div>
+    <div
+      class="bg-white bg-opacity-90 rounded-2xl p-4 text-sky-900 shadow-lg flex flex-col items-start gap-2"
+    >
+      <p class="text-sm font-medium flex items-center gap-1">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i> Iluminação Máxima
+      </p>
+      <input
+        type="number"
+        id="lux-max"
+        value="400"
+        class="text-4xl font-extrabold w-full border-b border-gray-300 focus:outline-none bg-transparent"
+      />
+    </div>
+  </div>
+  <div class="flex justify-center mt-6">
+    <button
+      id="salvar-config"
+      class="bg-sky-600 hover:bg-sky-700 text-white text-lg font-medium px-12 py-3 rounded-xl shadow-xl transition flex items-center gap-2"
+    >
+      <i data-lucide="save" class="w-5 h-5"></i>
+      Salvar Configurações
+    </button>
+  </div>
+</div>
+<script
+  type="module"
+  src="{{ url_for('static', filename='scripts/configuracoes.js') }}"
+></script>
+{% endblock %}

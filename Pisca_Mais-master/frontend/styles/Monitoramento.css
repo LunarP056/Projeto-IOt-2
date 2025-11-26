@@ -1,0 +1,33 @@
+.card-ok {
+  color: #047857;
+  background-color: #bbf7d0;
+}
+.card-warning {
+  color: #b45309;
+  background-color: #fde68a;
+}
+.card-danger {
+  color: #b91c1c;
+  background-color: #fca5a5;
+}
+.card-msg {
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+#camera-card {
+  position: relative;
+}
+#blink-overlay {
+  left: 50%;
+  bottom: -20px;
+  color: #0369a1;
+  font-weight: bold;
+  position: absolute;
+  font-size: 1.25rem;
+  pointer-events: none;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  background-color: rgba(255, 255, 255, 0.9);
+}

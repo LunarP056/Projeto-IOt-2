@@ -1,0 +1,8 @@
+select {
+  color: #000 !important;
+  background-color: #fff !important;
+}
+
+select option {
+  color: #000 !important;
+}
